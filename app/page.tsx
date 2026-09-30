@@ -77,9 +77,9 @@ export default function Home() {
 
           <Divider />
 
-          {/* 02 · Currently building */}
+          {/* 02 · Work */}
           <section id="work">
-            <Sheet number={2} title="Currently building" refs={["Sheet 02", HCMC, "Revised 2026-09"]} />
+            <Sheet number={2} title="Work" refs={["Sheet 02", HCMC, "Revised 2026-09"]} />
             <div className="mt-12 flex max-w-212 flex-col gap-6">
               {PROJECTS.map((p) => (
                 <Folio
