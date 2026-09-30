@@ -32,8 +32,7 @@ export const PROJECTS: Project[] = [
     coords: HCMC,
     signal: { state: "idle", label: "Pre-alpha" },
     summary: "Repo-native, PR-reviewed project knowledge for spec-driven, agent-assisted development.",
-    // TODO(Tyler): these two tags come from the reference comp; swap in the real stack when it can be public.
-    tags: ["Spec-driven", "Retrieval"],
+    tags: [],
     legend: [
       { label: "Kind", value: "Project knowledge", symbol: "point" },
       { label: "Stack", value: <Uncharted reveal="never" length={12} />, symbol: "hatch" },
