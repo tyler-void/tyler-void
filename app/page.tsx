@@ -127,8 +127,13 @@ export default function Home() {
             <Log
               className="mt-12"
               entries={[
-                { hash: "e9ea67f", date: "2026-01", message: "Joined [redacted] Software. Monolith demolition.", ref: "HEAD -> main", head: true },
+                { hash: "7b41c0e", date: "2026-09", message: "Completed FSoft AI Academy AIA-14. Applied AI & LLM Systems.", ref: "HEAD -> main", head: true },
+                { hash: "a53f9d2", date: "2026-04", message: "Delivered the Vibe Coding workshop on spec-driven development." },
+                { hash: "e9ea67f", date: "2026-01", message: "Joined [redacted] Software. Monolith demolition." },
+                { hash: "0d8e4b7", date: "2025-08", message: "Built OldVibes, a real-time secondhand marketplace." },
+                { hash: "c62a1f5", date: "2025-07", message: "Graduated. B.S. in Software Engineering, [redacted] University." },
                 { hash: "3c1d0a2", date: "2023-12", message: "Co-founded NewlySight. Technical lead." },
+                { hash: "9f10e3a", date: "2021-09", message: "Started a B.S. in Software Engineering at [redacted] University." },
               ]}
             />
           </section>
