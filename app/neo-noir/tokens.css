@@ -1,0 +1,116 @@
+/* Neo Noir tokens, compiled from tokens.json (both themes). */
+:root, [data-theme="night"] {
+  --ground-sunken: #04070a;
+  --ground: #080d11;
+  --ground-raised: #10161b;
+  --slab: #1a2128;
+  --line: #272f35;
+  --line-strong: #68717a;
+  --ink: #dbe4ed;
+  --ink-muted: #a1acb7;
+  --ink-faint: #7f8992;
+  --accent: #74c7ec;
+  --accent-dim: #09303f;
+  --on-accent: var(--ground);
+  --danger: #f35a38;
+  --live: var(--accent);
+  --focus: var(--accent);
+  --redact: var(--ink);
+  --selection: var(--accent-dim);
+  --ash: #4b545d;
+  --wash: #a1acb714;
+  --keylight: #dbe4ed14;
+  --vignette: #000000b8;
+  --duotone-shadow: var(--ground-sunken);
+  --duotone-light: var(--ink);
+  --duotone-tint: #74c7ec;
+  --edge-top: inset 0 1px 0 #dbe4ed1f;
+  --shadow-none: none;
+}
+[data-theme="paper"] {
+  --ground-sunken: #ddd9cf;
+  --ground: #eae6dd;
+  --ground-raised: #f3f0e9;
+  --slab: #d7d2c7;
+  --line: #ccc7bc;
+  --line-strong: #7a756b;
+  --ink: #1b1715;
+  --ink-muted: #4d4a43;
+  --ink-faint: #5e5a52;
+  --accent: #005d7c;
+  --accent-dim: #bddbea;
+  --on-accent: var(--ground);
+  --danger: #bd2d0e;
+  --live: var(--accent);
+  --focus: var(--accent);
+  --redact: var(--ink);
+  --selection: var(--accent-dim);
+  --ash: #aaa498;
+  --wash: #3b2a1414;
+  --keylight: #ffffffa6;
+  --vignette: #3b2a1452;
+  --duotone-shadow: var(--ink);
+  --duotone-light: var(--ground-raised);
+  --duotone-tint: #9cc6db;
+  --edge-top: inset 0 1px 0 #ffffffcc;
+  --shadow-none: none;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 160px;
+  --radius-none: 0;
+  --scoop-sm: 7px;
+  --scoop-md: 10px;
+  --scoop-lg: 16px;
+  --cut-sm: 8px;
+  --cut-md: 14px;
+  --stroke-hair: 1px;
+  --stroke-ink: 1.8px;
+  --stroke-box: 3px;
+  --stroke-slab: 6px;
+  --decay-shift: 3px;
+  --decay-ghost: 2px;
+  --measure-prose: 64ch;
+  --measure-lead: 56ch;
+  --measure-wide: 88ch;
+  --page-max: 1240px;
+  --grain-night: 0.14;
+  --grain-paper: 0.12;
+  --opacity-disabled: 0.4;
+  --dur-cut: 0ms;
+  --dur-snap: 90ms;
+  --dur-dissolve: 220ms;
+  --dur-reveal: 360ms;
+  --dur-sign: 720ms;
+  --dur-grain: 420ms;
+  --dur-blink: 1100ms;
+  --ease-cut: steps(1, end);
+  --ease-frames: steps(8, end);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --z-mast: 50;
+  --z-grain: 90;
+  --font-display: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+  --font-map: "Martian Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-ui: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.title-xl { font-family: var(--font-display); font-size: 120px; line-height: 0.9; font-weight: 400; letter-spacing: -0.02em; font-variation-settings: 'opsz' 96; }
+.numeral { font-family: var(--font-display); font-size: 176px; line-height: 0.8; font-weight: 400; letter-spacing: -0.04em; font-variation-settings: 'opsz' 96; }
+.title { font-family: var(--font-display); font-size: 64px; line-height: 1; font-weight: 400; letter-spacing: -0.015em; }
+.sheet { font-family: var(--font-map); font-size: 40px; line-height: 44px; font-weight: 800; letter-spacing: -0.01em; }
+.folio { font-family: var(--font-map); font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.01em; }
+.mark { font-family: var(--font-map); font-size: 13px; line-height: 16px; font-weight: 700; }
+.label { font-family: var(--font-map); font-size: 12px; line-height: 16px; font-weight: 500; }
+.lead { font-family: var(--font-ui); font-size: 18px; line-height: 28px; font-weight: 400; }
+.body { font-family: var(--font-ui); font-size: 15px; line-height: 24px; font-weight: 400; }
+.annotation { font-family: var(--font-ui); font-size: 14px; line-height: 22px; font-weight: 400; font-style: italic; }
+.code { font-family: var(--font-ui); font-size: 13px; line-height: 21px; font-weight: 400; }
+.coord { font-family: var(--font-ui); font-size: 12px; line-height: 18px; font-weight: 400; }
+.catalogue { font-family: var(--font-ui); font-size: 11px; line-height: 12px; font-weight: 700; letter-spacing: 0.18em; }
