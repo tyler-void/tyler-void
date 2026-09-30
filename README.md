@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# tyler-void.dev
 
-## Getting Started
+Tyler's portfolio: a home sheet (`/`) and one folio per project (`/work/<slug>`), in the Neo Noir design system. Next.js App Router, TypeScript, Tailwind v4. Every route is prerendered static HTML.
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+bun install
+bun run dev     # http://localhost:3000
+bun run lint
+bun run build
+bun run start   # serves the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The scripts run Next on the Bun runtime (`bun --bun`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/page.tsx`: the home sheet. `app/work/[slug]/page.tsx`: the project folios. `app/not-found.tsx`: the 404.
+- `lib/projects.tsx`: folio data and copy. `lib/site.ts`: contact links, the lead, shared classes.
+- `components/neo-noir.jsx`, `app/neo-noir/`: the Neo Noir kit, vendored. One local patch: `Masthead` renders `children`, which holds the NIGHT / PAPER theme cell (search for "tyler-void patch").
+- `docs/neo-noir/`: the design system. Read `README.md` and `nextjs.md` there before changing any UI.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel, through its GitHub integration. It detects `bun.lock` and installs and builds with Bun.
