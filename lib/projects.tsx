@@ -96,7 +96,7 @@ export const PROJECTS: Project[] = [
     ),
   },
   {
-    // From the repo's server README and DOCS.md, checked against its code (2025-05 to 2025-08).
+    // From the repo's server README and DOCS.md, checked against its code.
     slug: "oldvibes",
     number: 3,
     title: "OldVibes",
@@ -115,27 +115,20 @@ export const PROJECTS: Project[] = [
       <>
         <p>
           OldVibes is a marketplace for secondhand goods in the shape of a reel: sellers post photos and short videos
-          of an item, and the post lives for 24 hours.
+          of an item. I built it alone, end to end: the API, the web app and the mobile app.
         </p>
         <p>
-          Every post starts as pending, and staff approve or reject it before it goes live. Live posts collect likes,
-          comments, follows and shares, and a trending feed ranks them by likes and views. An hourly cron job
-          archives whatever has passed its 24 hours.
+          A post lives for 24 hours. It starts as pending and goes live only after staff approve it; an hourly cron
+          job then archives whatever has passed its 24 hours.
         </p>
         <p>
-          Buyers and sellers talk over Socket.io. A client connects with its JWT, joins one room per conversation, and
-          gets typing indicators, read receipts and online status. An offer is a message type of its own: the buyer
-          names a price, the seller accepts or rejects it, and both sides see the status change live. A REST endpoint
-          still sends messages when the socket is down.
+          Buyers and sellers talk over Socket.io, one room per conversation. An offer is a message type of its own:
+          the buyer names a price, the seller accepts or rejects it, and both sides see the status change live. When
+          the socket drops, a REST endpoint still carries the message.
         </p>
         <p>
-          Media goes up as multipart form data, at most five files of 10MB each; the server checks type and size and
-          streams them straight to S3. Redis holds email-verification tokens with an expiry, and posting, liking,
-          commenting, following and messaging all wait for a verified address.
-        </p>
-        <p>
-          The API is Express on Bun, with MongoDB through Mongoose, a limit of 100 requests per 15 minutes per IP, and
-          Swagger docs. The clients are a Next.js web app and an Expo app.
+          The stack is Express on Bun with MongoDB, Redis and S3 behind the API, Socket.io for the live parts, Next.js
+          on the web and Expo on mobile.
         </p>
       </>
     ),
