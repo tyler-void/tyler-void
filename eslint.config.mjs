@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Neo Noir kit, vendored as shipped (plus the marked Masthead patch).
+    "components/neo-noir.jsx",
   ]),
 ]);
 

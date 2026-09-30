@@ -1,26 +1,80 @@
 @import "tailwindcss";
+@import "./neo-noir/tokens.css";
+@import "./neo-noir/bundle.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant paper (&:where([data-theme=paper], [data-theme=paper] *));
+
+/* The tokens are the only colours: drop Tailwind's palette, shadows and radii so
+   bg-red-500, shadow-md or rounded-lg generate nothing. */
+@theme {
+  --color-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --radius-*: initial;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ground-sunken: var(--ground-sunken);
+  --color-ground: var(--ground);
+  --color-ground-raised: var(--ground-raised);
+  --color-slab: var(--slab);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-on-accent: var(--on-accent);
+  --color-danger: var(--danger);
+  --color-ash: var(--ash);
+  --font-title: var(--font-display);
+  --font-chart: var(--font-map);
+  --font-term: var(--font-ui);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* after tokens.css: point the system's families at the next/font faces */
+:root {
+  --font-display: var(--nn-display), "Bodoni 72", Didot, Georgia, serif;
+  --font-map: var(--nn-map), "JetBrains Mono", ui-monospace, monospace;
+  --font-ui: var(--nn-ui), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------- tyler-void: the site layer ----------
+   Unlayered like the kit, so these can adjust nn- classes (Tailwind utilities cannot). */
+
+/* Anchors land below the sticky Masthead. */
+html { scroll-padding-top: 112px; }
+
+a:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+
+/* Hero: the name scales down on phones; the ensō bleeds off the right edge. */
+.tv-hero__name { font-size: clamp(64px, 12vw, 120px); }
+.tv-hero__enso { position: absolute; z-index: 1; top: 30px; right: -60px; width: 440px; pointer-events: none; }
+.tv-hero__vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(130% 100% at 35% 45%, transparent 55%, var(--vignette)); }
+@media (max-width: 599px) {
+  /* Smaller and pushed right, so it sits beside the contact block, not behind the text. */
+  .tv-hero__enso { top: 16px; right: -112px; width: 216px; }
 }
+
+/* Masthead: the NIGHT / PAPER theme cell joins the nav cells, before the north mark. */
+.nn-mast__bar:has(> .tv-theme) { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.tv-theme { margin-left: calc(var(--space-5) * -1 - var(--stroke-box)); border-right: var(--stroke-box) solid var(--line); cursor: pointer; }
+.tv-theme__words [data-word] { color: var(--ink-faint); }
+[data-theme="night"] .tv-theme__words [data-word="night"],
+[data-theme="paper"] .tv-theme__words [data-word="paper"] { color: var(--ink); }
+@media (max-width: 719px) {
+  .nn-mast__bar:has(> .tv-theme) { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .tv-theme { margin-left: calc(var(--space-3) * -1); border-right: 0; padding: 0 var(--space-4) 0 var(--space-3); }
+  .tv-theme .nn-mast__ref { display: none; }
+  .tv-theme__words { display: flex; flex-direction: column; }
+  .tv-theme__slash { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+/* Project pages: the Sheet title is the project name, which keeps its own case. */
+.tv-sheet--name .nn-sheet__title { text-transform: none; }
+
+/* The letterbox reaches the gutters and hangs just under the Masthead neatline. */
+.tv-letterbox { --nn-bleed: var(--space-5); margin-top: var(--space-6); }
+@media (max-width: 719px) { .tv-letterbox { --nn-bleed: var(--space-4); } }
