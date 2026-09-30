@@ -21,9 +21,8 @@ export type Project = {
 
 const COMMIT_ART = "https://github.com/tyler-void/commit-art";
 const CONTRIBUTION_GRAPH = "https://github.com/tyler-void/contribution-graph";
+const OLDVIBES = "https://github.com/tyler-void/oldvibes";
 
-
-// TODO(Tyler): the third project. Candidates are listed in the PR description.
 export const PROJECTS: Project[] = [
   {
     slug: "enouement",
@@ -92,6 +91,51 @@ export const PROJECTS: Project[] = [
           <code className={INLINE_CODE}>2099-12-31</code>, so the canvas is 130 years wide. The finished sheet is{" "}
           <TextLink href={CONTRIBUTION_GRAPH}>tyler-void/contribution-graph</TextLink>; the year tabs on my GitHub
           profile show it.
+        </p>
+      </>
+    ),
+  },
+  {
+    // From the repo's server README and DOCS.md, checked against its code (2025-05 to 2025-08).
+    slug: "oldvibes",
+    number: 3,
+    title: "OldVibes",
+    coords: HCMC,
+    signal: { state: "idle", label: "Filed" },
+    summary: "A reel-style marketplace for secondhand goods: posts last 24 hours, staff approve them, buyers and sellers haggle in real time.",
+    tags: ["Express", "MongoDB", "Redis", "Socket.io", "React Native"],
+    legend: [
+      { label: "Kind", value: "Marketplace, web and mobile", symbol: "point" },
+      { label: "Stack", value: "Bun, Express, MongoDB, Redis, Socket.io, S3 · Next.js, Expo", symbol: "contour" },
+      { label: "Status", value: "Filed", symbol: "route" },
+      { label: "Repo", value: <TextLink href={OLDVIBES}>tyler-void/oldvibes</TextLink>, symbol: "block" },
+    ],
+    timecode: "24:00:00:00",
+    body: (
+      <>
+        <p>
+          OldVibes is a marketplace for secondhand goods in the shape of a reel: sellers post photos and short videos
+          of an item, and the post lives for 24 hours.
+        </p>
+        <p>
+          Every post starts as pending, and staff approve or reject it before it goes live. Live posts collect likes,
+          comments, follows and shares, and a trending feed ranks them by likes and views. An hourly cron job
+          archives whatever has passed its 24 hours.
+        </p>
+        <p>
+          Buyers and sellers talk over Socket.io. A client connects with its JWT, joins one room per conversation, and
+          gets typing indicators, read receipts and online status. An offer is a message type of its own: the buyer
+          names a price, the seller accepts or rejects it, and both sides see the status change live. A REST endpoint
+          still sends messages when the socket is down.
+        </p>
+        <p>
+          Media goes up as multipart form data, at most five files of 10MB each; the server checks type and size and
+          streams them straight to S3. Redis holds email-verification tokens with an expiry, and posting, liking,
+          commenting, following and messaging all wait for a verified address.
+        </p>
+        <p>
+          The API is Express on Bun, with MongoDB through Mongoose, a limit of 100 requests per 15 minutes per IP, and
+          Swagger docs. The clients are a Next.js web app and an Expo app.
         </p>
       </>
     ),
