@@ -66,7 +66,8 @@ export default function Home() {
               scale="1:25 000"
               rows={[
                 { label: "Zero-to-one", value: "NewlySight, computer-vision PoC", symbol: "point" },
-                { label: "Demolition", value: "a monolith at [redacted] Software", symbol: "route" },
+                { label: "Demolition", value: "a 10-year .NET monolith, [redacted] Software", symbol: "route" },
+                { label: "Pipelines", value: "100k+ transactions/day into Snowflake", symbol: "block" },
                 { label: "Retrieval", value: "Vietnamese RAG, measured, not demoed", symbol: "point" },
                 { label: "Terrain", value: "Proxmox, custom-compiled Arch kernels", symbol: "contour" },
                 { label: "Method", value: "spec-driven development + BMAD agents", symbol: "route" },
