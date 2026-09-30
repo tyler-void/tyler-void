@@ -196,7 +196,7 @@ export function Divider({ variant = "scale", ticks = ["0", "1", "2", "3", "4", "
 }
 
 /* ---------- Masthead ---------- */
-export function Masthead({ brand = "Tyler", handle = "@tyler-void", href = "/", links = [], email, linkedin, github, coords = HCMC, timeZone = "Asia/Ho_Chi_Minh", clock = true, sticky = false, className, ...rest }) {
+export function Masthead({ brand = "Tyler", handle = "@tyler-void", href = "/", links = [], email, linkedin, github, coords = HCMC, timeZone = "Asia/Ho_Chi_Minh", clock = true, sticky = false, className, children, ...rest }) {
   const [now, setNow] = React.useState(null);
   React.useEffect(() => {
     if (!clock) return undefined;
@@ -228,6 +228,8 @@ export function Masthead({ brand = "Tyler", handle = "@tyler-void", href = "/", 
             </a>
           ))}
         </nav>
+        {/* tyler-void patch: extra bar cells (the NIGHT / PAPER theme cell) between the nav and the north mark. */}
+        {children}
         <span className="nn-mast__north" aria-hidden="true">N</span>
       </div>
     </header>
