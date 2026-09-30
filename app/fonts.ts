@@ -15,4 +15,6 @@ export const ui = localFont({
   variable: "--nn-ui",
   display: "swap",
   fallback: ["ui-monospace", "SF Mono", "Menlo", "Consolas", "monospace"],
+  // No Arial-metric fallback face: if the woff2 fails, text drops straight to the monospace stack above.
+  adjustFontFallback: false,
 });
