@@ -58,32 +58,9 @@ export default function Home() {
         </section>
 
         <div className={`${WRAP} pt-24 max-[719px]:pt-16`}>
-          {/* 01 · Engagements: what the hero's "Open to contracts" means */}
-          <section id="engagements">
-            <Sheet number={1} title="Engagements" refs={["Sheet 01", HCMC, "UTC+7"]} draw />
-            <Legend
-              className="mt-12 max-w-212"
-              title="Terms"
-              rows={[
-                { label: "Scope", value: "Fixed scope, up to 8 weeks, with a defined end date.", symbol: "boundary" },
-                { label: "Output", value: "Scoped deliverables, not staff augmentation.", symbol: "block" },
-                { label: "Hours", value: "Part-time and remote, from Ho Chi Minh City (UTC+7).", symbol: "point" },
-                {
-                  label: "Good fits",
-                  value:
-                    "data pipelines into Snowflake or Postgres, internal tools and APIs, test-automation setup, AI-assisted workflows",
-                  symbol: "route",
-                },
-              ]}
-            />
-            <Contact email={ME.email} className="mt-8" />
-          </section>
-
-          <Divider />
-
-          {/* 02 · What I do */}
+          {/* 01 · What I do */}
           <section>
-            <Sheet number={2} title="What I do" refs={["Sheet 02", HCMC, "Revised 2026-11"]} />
+            <Sheet number={1} title="What I do" refs={["Sheet 01", HCMC, "Revised 2026-11"]} draw />
             <Legend
               className="mt-12 max-w-212"
               scale="1:25 000"
@@ -94,16 +71,15 @@ export default function Home() {
                 { label: "Zero-to-one", value: "NewlySight, computer-vision PoC", symbol: "point" },
                 { label: "Terrain", value: "self-hosted homelab behind triple NAT, rollback-guarded changes", symbol: "contour" },
                 { label: "Retrieval", value: "Vietnamese RAG, measured, not demoed", symbol: "point" },
-                { label: "Method", value: "spec-driven development + coding agents", symbol: "route" },
               ]}
             />
           </section>
 
           <Divider />
 
-          {/* 03 · Work */}
+          {/* 02 · Work */}
           <section id="work">
-            <Sheet number={3} title="Work" refs={["Sheet 03", HCMC, "Revised 2026-11"]} />
+            <Sheet number={2} title="Work" refs={["Sheet 02", HCMC, "Revised 2026-11"]} />
             <div className="mt-12 flex max-w-212 flex-col gap-6">
               {PROJECTS.map((p) => (
                 <Folio
@@ -120,6 +96,29 @@ export default function Home() {
                 </Folio>
               ))}
             </div>
+          </section>
+
+          <Divider />
+
+          {/* 03 · Engagements: what the hero's "Open to contracts" means */}
+          <section id="engagements">
+            <Sheet number={3} title="Engagements" refs={["Sheet 03", HCMC, "UTC+7"]} />
+            <Legend
+              className="mt-12 max-w-212"
+              title="Terms"
+              rows={[
+                { label: "Scope", value: "Fixed scope, up to 8 weeks, with a defined end date.", symbol: "boundary" },
+                { label: "Output", value: "Scoped deliverables, not staff augmentation.", symbol: "block" },
+                { label: "Hours", value: "Part-time and remote, from Ho Chi Minh City (UTC+7).", symbol: "point" },
+                {
+                  label: "Good fits",
+                  value:
+                    "data pipelines into Snowflake or Postgres, internal tools and APIs, test-automation setup, AI-assisted workflows",
+                  symbol: "route",
+                },
+              ]}
+            />
+            <Contact email={ME.email} className="mt-8" />
           </section>
 
           <Divider variant="tear" />
@@ -152,7 +151,7 @@ export default function Home() {
               className="mt-12"
               entries={[
                 { hash: "c4e21b9", date: "2026-11", message: "Owned a research spike for a Google Ad Manager forecast API integration.", ref: "HEAD -> main", head: true },
-                { hash: "5a7d3f0", date: "2026-11", message: "Built a digital worker for FPT Master the Machine 2026. Top 3 at the Ho Chi Minh City site." },
+                { hash: "5a7d3f0", date: "2026-11", message: "Built a digital worker for FPT Master the Machine 2026." },
                 { hash: "7b41c0e", date: "2026-09", message: "Completed FSoft AI Academy AIA-14. Applied AI & LLM Systems." },
                 { hash: "a53f9d2", date: "2026-04", message: "Delivered a Vibe Coding workshop on spec-driven development at FPT University." },
                 { hash: "e9ea67f", date: "2026-01", message: "Joined FPT Software: advertising data platform for a US client." },
