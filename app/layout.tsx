@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tyler-void.dev"),
-  title: { default: "Tyler — full-stack & cloud engineer", template: "%s — Tyler" },
+  title: { default: "Tyler — data & full-stack engineer", template: "%s — Tyler" },
   description: LEAD,
 };
 
