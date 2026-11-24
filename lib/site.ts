@@ -1,6 +1,6 @@
 export const ME = {
   email: "code@tyler-void.dev",
-  linkedin: "https://www.linkedin.com/in/thaidoanmiddle",
+  linkedin: "https://www.linkedin.com/in/tyler-void",
   github: "https://github.com/tyler-void",
 };
 

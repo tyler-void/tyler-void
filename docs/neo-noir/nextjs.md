@@ -93,7 +93,7 @@ The toggle writes `nn-theme` and sets `document.documentElement.dataset.theme`. 
 ```jsx
 import { Masthead, Contact, Terrain, Grain, Stroke, Signature, Signal, Button, Sheet, Folio, Divider, HCMC } from "@/components/neo-noir";
 
-const ME = { email: "code@tyler-void.dev", linkedin: "https://www.linkedin.com/in/thaidoanmiddle", github: "https://github.com/tyler-void" };
+const ME = { email: "code@tyler-void.dev", linkedin: "https://www.linkedin.com/in/tyler-void", github: "https://github.com/tyler-void" };
 
 export default function Home() {
   return (

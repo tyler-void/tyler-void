@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
           contribution-year tab back to the Unix epoch. A reasonable engineer runs{" "}
           <code className={INLINE_CODE}>git rebase</code>; I filled the empty decades instead, one thing almost everyone
           remembers per year, from <code className={INLINE_CODE}>UNIX</code> in 1970 to{" "}
-          <code className={INLINE_CODE}>CHATGPT</code> in 2022, where my real commits take over. 53 years, one signature
+          <code className={INLINE_CODE}>VIBECODE</code> in 2025, where my real commits take over. 56 years, one signature
           each.
         </p>
         <p>
