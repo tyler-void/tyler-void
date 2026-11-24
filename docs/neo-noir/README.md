@@ -28,11 +28,11 @@ A page is one Terrain hero, then sections that each open with a Sheet and close 
 
 - **Voice: cold professional with a deadpan narrator.** Default to credentials, numbers and verbs. At most one narrator line per section, set in `annotation` (JetBrains Mono italic, `ink-muted`) in parentheses, the way a cartographer writes "(here be dragons)" in the margin.
 - Real copy, in the voice:
-  - Hero: "Tyler." / "Full-stack & cloud engineer. I automate what shouldn't need me." / annotation: "(code by brain, not by hand)"
+  - Hero: "Tyler." / "Data & full-stack engineer. I automate what shouldn't need me." / annotation: "(code by brain, not by hand)"
   - Sheet: "THE MONOLITH" with refs "Sheet 12 · 10°46′N 106°42′E · 1:25 000".
   - Folio: "eco-mcp. A token-efficient MCP server. Same answers, a fraction of the context."
   - Contact: the address itself, then "Copy"; after a click, "Copied". Links read "LinkedIn ↗", "GitHub ↗".
-  - Log: "Joined [redacted] Software. Monolith demolition."
+  - Log: "Joined FPT Software: advertising data platform for a US client."
   - 404: Sheet "OFF THE MAP", then "Nothing surveyed at this address.", button "Back to sheet 01".
   - Empty state: "No folios bound yet."
   - Error: "Could not copy. The address is …" (the Contact fallback).

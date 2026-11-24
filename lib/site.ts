@@ -4,7 +4,7 @@ export const ME = {
   github: "https://github.com/tyler-void",
 };
 
-export const LEAD = "Full-stack & cloud engineer. I automate what shouldn’t need me.";
+export const LEAD = "Data & full-stack engineer. I automate what shouldn’t need me.";
 
 /* The page column: page-max wide with 24px gutters (16px on phones). */
 export const WRAP = "mx-auto box-content max-w-(--page-max) px-6 max-[719px]:px-4";

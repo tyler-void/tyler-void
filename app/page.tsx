@@ -58,28 +58,52 @@ export default function Home() {
         </section>
 
         <div className={`${WRAP} pt-24 max-[719px]:pt-16`}>
-          {/* 01 · What I do */}
+          {/* 01 · Engagements: what the hero's "Open to contracts" means */}
+          <section id="engagements">
+            <Sheet number={1} title="Engagements" refs={["Sheet 01", HCMC, "UTC+7"]} draw />
+            <Legend
+              className="mt-12 max-w-212"
+              title="Terms"
+              rows={[
+                { label: "Scope", value: "Fixed scope, up to 8 weeks, with a defined end date.", symbol: "boundary" },
+                { label: "Output", value: "Scoped deliverables, not staff augmentation.", symbol: "block" },
+                { label: "Hours", value: "Part-time and remote, from Ho Chi Minh City (UTC+7).", symbol: "point" },
+                {
+                  label: "Good fits",
+                  value:
+                    "data pipelines into Snowflake or Postgres, internal tools and APIs, test-automation setup, AI-assisted workflows",
+                  symbol: "route",
+                },
+              ]}
+            />
+            <Contact email={ME.email} className="mt-8" />
+          </section>
+
+          <Divider />
+
+          {/* 02 · What I do */}
           <section>
-            <Sheet number={1} title="What I do" refs={["Sheet 01", HCMC, "Revised 2026-09"]} draw />
+            <Sheet number={2} title="What I do" refs={["Sheet 02", HCMC, "Revised 2026-11"]} />
             <Legend
               className="mt-12 max-w-212"
               scale="1:25 000"
               rows={[
+                { label: "Pipelines", value: "third-party ad data into Snowflake, close to 3M rows/day", symbol: "route" },
+                { label: "Internal tools", value: "an ad-sales avails-forecasting tool, partner APIs on Swagger", symbol: "block" },
+                { label: "Testing", value: "a Playwright suite from 21% to 100%, Claude-driven test generation", symbol: "boundary" },
                 { label: "Zero-to-one", value: "NewlySight, computer-vision PoC", symbol: "point" },
-                { label: "Demolition", value: "a 10-year .NET monolith, [redacted] Software", symbol: "route" },
-                { label: "Pipelines", value: "100k+ transactions/day into Snowflake", symbol: "block" },
+                { label: "Terrain", value: "self-hosted homelab behind triple NAT, rollback-guarded changes", symbol: "contour" },
                 { label: "Retrieval", value: "Vietnamese RAG, measured, not demoed", symbol: "point" },
-                { label: "Terrain", value: "Proxmox, custom-compiled Arch kernels", symbol: "contour" },
-                { label: "Method", value: "spec-driven development + BMAD agents", symbol: "route" },
+                { label: "Method", value: "spec-driven development + coding agents", symbol: "route" },
               ]}
             />
           </section>
 
           <Divider />
 
-          {/* 02 · Work */}
+          {/* 03 · Work */}
           <section id="work">
-            <Sheet number={2} title="Work" refs={["Sheet 02", HCMC, "Revised 2026-09"]} />
+            <Sheet number={3} title="Work" refs={["Sheet 03", HCMC, "Revised 2026-11"]} />
             <div className="mt-12 flex max-w-212 flex-col gap-6">
               {PROJECTS.map((p) => (
                 <Folio
@@ -100,9 +124,9 @@ export default function Home() {
 
           <Divider variant="tear" />
 
-          {/* 03 · Sheet 1970 */}
+          {/* 04 · Sheet 1970 */}
           <section>
-            <Sheet number={3} title="Sheet 1970" refs={["Sheet 03", "0°00′N 0°00′E", "1970-01-01"]} />
+            <Sheet number={4} title="Sheet 1970" refs={["Sheet 04", "0°00′N 0°00′E", "1970-01-01"]} />
             <div className="mt-12 flex max-w-(--measure-prose) flex-col gap-4 text-ink-muted">
               <p>
                 Scroll my contribution graph back and you will find me committing <code className={INLINE_CODE}>UNIX</code>{" "}
@@ -121,27 +145,29 @@ export default function Home() {
 
           <Divider />
 
-          {/* 04 · The log */}
+          {/* 05 · The log */}
           <section id="log">
-            <Sheet number={4} title="The log" refs={["Sheet 04"]} />
+            <Sheet number={5} title="The log" refs={["Sheet 05"]} />
             <Log
               className="mt-12"
               entries={[
-                { hash: "7b41c0e", date: "2026-09", message: "Completed FSoft AI Academy AIA-14. Applied AI & LLM Systems.", ref: "HEAD -> main", head: true },
-                { hash: "a53f9d2", date: "2026-04", message: "Delivered a Vibe Coding workshop on spec-driven development at [redacted] University." },
-                { hash: "e9ea67f", date: "2026-01", message: "Joined [redacted] Software. Monolith demolition." },
+                { hash: "c4e21b9", date: "2026-11", message: "Owned a research spike for a Google Ad Manager forecast API integration.", ref: "HEAD -> main", head: true },
+                { hash: "5a7d3f0", date: "2026-11", message: "Built a digital worker for FPT Master the Machine 2026. Top 3 at the Ho Chi Minh City site." },
+                { hash: "7b41c0e", date: "2026-09", message: "Completed FSoft AI Academy AIA-14. Applied AI & LLM Systems." },
+                { hash: "a53f9d2", date: "2026-04", message: "Delivered a Vibe Coding workshop on spec-driven development at FPT University." },
+                { hash: "e9ea67f", date: "2026-01", message: "Joined FPT Software: advertising data platform for a US client." },
                 { hash: "0d8e4b7", date: "2025-08", message: "Built OldVibes, a real-time secondhand marketplace." },
                 { hash: "3c1d0a2", date: "2023-12", message: "Co-founded NewlySight. Technical lead." },
-                { hash: "9f10e3a", date: "2021-09", message: "Started Software Engineering at [redacted] University." },
+                { hash: "9f10e3a", date: "2021-09", message: "Started Software Engineering at FPT University." },
               ]}
             />
           </section>
 
           <Divider />
 
-          {/* 05 · The record */}
+          {/* 06 · The record */}
           <section id="record">
-            <Sheet number={5} title="The record" refs={["Sheet 05"]} />
+            <Sheet number={6} title="The record" refs={["Sheet 06"]} />
             <div className="mt-12 grid gap-x-12 gap-y-10 md:grid-cols-2">
               <Legend
                 title="Awards"

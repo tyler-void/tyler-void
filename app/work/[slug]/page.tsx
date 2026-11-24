@@ -18,7 +18,7 @@ export async function generateMetadata(props: PageProps<"/work/[slug]">): Promis
   return project ? { title: project.title, description: project.summary } : {};
 }
 
-const roman = (n: number) => ["I", "II", "III", "IV", "V", "VI"][n - 1] ?? String(n);
+const roman = (n: number) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][n - 1] ?? String(n);
 
 export default async function ProjectPage(props: PageProps<"/work/[slug]">) {
   const { slug } = await props.params;

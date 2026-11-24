@@ -13,15 +13,17 @@ export type Project = {
   summary: string;
   /* Five at most. */
   tags: string[];
-  /* Kind, Stack, Status, Repo. */
+  /* Kind, Stack, Status, then Repo when there is one to open. */
   legend: LegendRow[];
   timecode: string;
   body: React.ReactNode;
 };
 
-const COMMIT_ART = "https://github.com/tyler-void/commit-art";
 const CONTRIBUTION_GRAPH = "https://github.com/tyler-void/contribution-graph";
-const OLDVIBES = "https://github.com/tyler-void/oldvibes";
+const ENOUEMENT = "https://github.com/tyler-void/enouement";
+const KEYLINE = "https://github.com/tyler-void/keyline";
+const TRUETAKE = "https://github.com/tyler-void/truetake";
+const KINDA_FRAME = "https://github.com/tyler-void/kinda-frame";
 
 export const PROJECTS: Project[] = [
   {
@@ -36,11 +38,9 @@ export const PROJECTS: Project[] = [
       { label: "Kind", value: "Project knowledge", symbol: "point" },
       { label: "Stack", value: <Uncharted reveal="never" length={12} />, symbol: "hatch" },
       { label: "Status", value: "Pre-alpha", symbol: "route" },
-      { label: "Repo", value: "Private", symbol: "hatch" },
+      { label: "Repo", value: <TextLink href={ENOUEMENT}>tyler-void/enouement</TextLink>, symbol: "block" },
     ],
     timecode: "--:--:--:--",
-    // TODO(Tyler): enouement copy. The repo is private and still carries a hackathon's internal
-    // names, so it was not opened; these two sentences come only from the profile README row.
     body: (
       <>
         <p>enouement is repo-native, PR-reviewed project knowledge for spec-driven, agent-assisted development.</p>
@@ -60,7 +60,7 @@ export const PROJECTS: Project[] = [
       { label: "Kind", value: "Command-line tool", symbol: "point" },
       { label: "Stack", value: "Python, Pillow · Go, go-git", symbol: "contour" },
       { label: "Status", value: "Filed", symbol: "route" },
-      { label: "Repo", value: <TextLink href={COMMIT_ART}>tyler-void/commit-art</TextLink>, symbol: "block" },
+      { label: "Repo", value: "Private", symbol: "hatch" },
     ],
     timecode: "00:00:00:00",
     body: (
@@ -108,7 +108,7 @@ export const PROJECTS: Project[] = [
       { label: "Kind", value: "Marketplace, web and mobile", symbol: "point" },
       { label: "Stack", value: "Bun, Express, MongoDB, Redis, Socket.io, S3 · Next.js, Expo", symbol: "contour" },
       { label: "Status", value: "Filed", symbol: "route" },
-      { label: "Repo", value: <TextLink href={OLDVIBES}>tyler-void/oldvibes</TextLink>, symbol: "block" },
+      { label: "Repo", value: "Repo lost with an old account", symbol: "hatch" },
     ],
     timecode: "24:00:00:00",
     body: (
@@ -129,6 +129,238 @@ export const PROJECTS: Project[] = [
         <p>
           The stack is Express on Bun with MongoDB, Redis and S3 behind the API, Socket.io for the live parts, Next.js
           on the web and Expo on mobile.
+        </p>
+      </>
+    ),
+  },
+  {
+    // Copy from the CV master only (Homelab entry).
+    slug: "homelab",
+    number: 4,
+    title: "Homelab: self-hosted infrastructure",
+    coords: HCMC,
+    signal: { state: "live", label: "Running" },
+    summary:
+      "Three Arch Linux machines on a Tailscale mesh. The server sits behind triple NAT, so what it serves leaves through an outbound-only Cloudflare Tunnel.",
+    tags: ["Arch Linux", "Docker Compose", "Tailscale", "Cloudflare Tunnel", "nftables"],
+    legend: [
+      { label: "Kind", value: "Self-hosted infrastructure", symbol: "point" },
+      { label: "Machines", value: "3: a headless server, a workstation, a thin client", symbol: "block" },
+      { label: "Stack", value: "Arch Linux, Docker Compose, Tailscale (WireGuard), Cloudflare Tunnel, nftables, systemd", symbol: "contour" },
+      { label: "Status", value: "Running", symbol: "route" },
+    ],
+    timecode: "00:03:00:00",
+    body: (
+      <>
+        <p>
+          Three Arch Linux machines on a Tailscale mesh: a headless server, a workstation and a thin client.
+        </p>
+        <p>
+          The server sits behind triple NAT, so its Git forge (Forgejo) and resume editor run in Docker Compose
+          behind an outbound-only Cloudflare Tunnel. Git over SSH listens on the tailnet only. The web container runs
+          unprivileged, with a read-only root filesystem and no Linux capabilities. A systemd timer dumps the forge
+          every night.
+        </p>
+        <p>
+          Lab changes are treated like production changes. The nftables default-drop firewall and key-only SSH went
+          in behind an automatic 3-minute rollback, cancelled only after fresh connections were verified. Tunnel and
+          DNS changes go through the Cloudflare API with a dry run and a config backup. Desktop configuration lives in
+          a repo with drift detection; it provisioned the thin client from scratch in about 15 minutes, including a
+          from-source compositor build.
+        </p>
+        <p>
+          A 10-minute workstation freeze was memory exhaustion, not CPU load. Pressure-stall (PSI) metrics showed all
+          tasks stalled on memory 41% of the time over five minutes, with no swap and 8.3 GB sitting in a RAM-backed{" "}
+          <code className={INLINE_CODE}>/tmp</code>, including 135 temp directories a test suite never deleted. The fix
+          was zstd zram swap and PSI-based <code className={INLINE_CODE}>systemd-oomd</code>, scoped so it can stop a
+          single application but never the desktop session.
+        </p>
+        <p>
+          A display outage in my fork of the Wayfire compositor (C++, wlroots) came down to one loop.{" "}
+          <code className={INLINE_CODE}>strace</code> showed about 860 failed page-flip commits per second after a
+          monitor disconnected mid-flip; stack sampling and DRM state located it: a repaint after every failed commit,
+          with no backoff. I wrote a postmortem with the raw evidence and recovered with a session restart instead of
+          a reboot.
+        </p>
+      </>
+    ),
+  },
+  {
+    // Copy from the CV master only (RAG entry).
+    slug: "vietnamese-rag",
+    number: 5,
+    title: "Vietnamese RAG assistant (FSoft AI Academy, AIA-14)",
+    coords: HCMC,
+    signal: { state: "idle", label: "Filed" },
+    summary:
+      "A vaccination-information assistant in Vietnamese. My scope was retrieval accuracy and evaluation: what the numbers supported, and what they did not.",
+    tags: ["Python", "FastAPI", "BM25", "ChromaDB", "sentence-transformers"],
+    legend: [
+      { label: "Kind", value: "Team project, 2026-08 to 2026-09", symbol: "point" },
+      { label: "My scope", value: "Retrieval accuracy and evaluation", symbol: "route" },
+      { label: "Stack", value: "Python, FastAPI, BM25, ChromaDB, sentence-transformers, AWS EC2", symbol: "contour" },
+      { label: "Status", value: "Filed", symbol: "route" },
+    ],
+    timecode: "00:00:08:10",
+    body: (
+      <>
+        <p>
+          A Vietnamese vaccination-information RAG assistant, built as a team project at FSoft AI Academy (AIA-14).
+          My scope was retrieval accuracy and evaluation.
+        </p>
+        <p>
+          Vietnamese users commonly query without diacritics, so I shipped diacritic folding with bigram indexing.
+          On a 5-question no-diacritic band, a reconstructed vanilla BM25 baseline returned nothing for 2 of the 5,
+          and one further question moved from rank 4 to rank 1. One of the misses had 0.75 Jaccard token overlap with
+          the correct article&apos;s title, so the failure was diacritics, not lexical overlap.
+        </p>
+        <p>
+          An inherited cosine-similarity threshold rejected 0 of 10 off-topic queries. I replaced it with an absolute
+          BM25 relevance floor derived from the corpus&apos;s measured score distribution, which rejected 8 of 10
+          with no loss on in-scope queries.
+        </p>
+        <p>
+          I reproduced and documented a cross-request defect in an LLM gateway that returned other requests&apos;
+          responses: 15 of 16 replies were wrong at 12,000-character prompts, across processes sharing an API key.
+          The mitigation was a token-plausibility check, a retry at an alternate prompt width, and an explicit
+          warning to the user on suspect replies.
+        </p>
+        <p>
+          The evaluation harness runs four interchangeable retrieval backends over a 287-article corpus and a
+          28-question set I wrote. Then I audited the harness itself: its topic-level regex ground truth gave a
+          random retriever roughly 26% Hit@5, so it measured topic match, not document match. I re-scoped the
+          reported results to what the measurement supported, and committed the harness and the audit script so the
+          numbers are reproducible.
+        </p>
+      </>
+    ),
+  },
+  {
+    // From the repo's README on main; the rule count is the modules in src/keyline/rules.
+    slug: "keyline",
+    number: 6,
+    title: "keyline",
+    coords: HCMC,
+    signal: { state: "idle", label: "Pre-alpha" },
+    summary: "Deterministic design checks and a render loop for AI-generated PowerPoint decks.",
+    tags: ["Python", "lxml", "Pillow"],
+    legend: [
+      { label: "Kind", value: "Command-line tool", symbol: "point" },
+      { label: "Stack", value: "Python 3.11, lxml, Pillow", symbol: "contour" },
+      { label: "Status", value: "Pre-alpha", symbol: "route" },
+      { label: "Repo", value: <TextLink href={KEYLINE}>tyler-void/keyline</TextLink>, symbol: "block" },
+    ],
+    timecode: "00:00:00:11",
+    body: (
+      <>
+        <p>keyline is a set of deterministic design checks, and a render loop, for AI-generated PowerPoint decks.</p>
+        <p>
+          AI agents can already produce <code className={INLINE_CODE}>.pptx</code> files, and many skills tell them
+          in prose which tells to avoid. None of them check. In testing, a rendering tool&apos;s own issue report
+          found zero problems on a deck with 37–42% of its content slides left empty.
+        </p>
+        <p>
+          keyline turns that prose into rules: stable IDs, fixtures, and a gate an agent has to pass before it hands
+          over a deck. <code className={INLINE_CODE}>keyline lint</code> reads the file directly and needs no
+          network, no model calls and no renderer. Findings go to stdout as JSON; exit code 0 is clean, 2 is warnings
+          or errors, 1 is a deck that could not be scanned.
+        </p>
+        <p>
+          11 rules so far, among them box overlap, text contrast, dead bands, content off the slide and a title that
+          does not dominate. <code className={INLINE_CODE}>keyline render</code> writes one PNG per slide plus a
+          contact sheet.
+        </p>
+        <p>
+          It is pre-alpha: thresholds are uncalibrated, rule IDs may still change before 0.1.0, and nothing is
+          published to PyPI.
+        </p>
+      </>
+    ),
+  },
+  {
+    // From the repo's README on main.
+    slug: "truetake",
+    number: 7,
+    title: "truetake",
+    coords: HCMC,
+    signal: { state: "idle", label: "Building" },
+    summary: "Real agent takes, turned into honest demo videos: every take kept, the agent's words verbatim, code checked against git.",
+    tags: ["Python", "Claude Code", "asciicast", "Kokoro"],
+    legend: [
+      { label: "Kind", value: "Command-line tool, Claude Code plugin", symbol: "point" },
+      { label: "Stack", value: "Python · asciicast, agg · Kokoro for narration", symbol: "contour" },
+      { label: "Status", value: "Building", symbol: "route" },
+      { label: "Repo", value: <TextLink href={TRUETAKE}>tyler-void/truetake</TextLink>, symbol: "block" },
+    ],
+    timecode: "00:00:00:10",
+    body: (
+      <>
+        <p>
+          truetake records fresh takes of a coding agent (Claude Code headless first), keeps every take as evidence,
+          and builds a narrated demo video from them.
+        </p>
+        <p>
+          A demo video of an agent says: this is what it did when we asked. truetake is built so that sentence stays
+          true. The prompt goes in exactly as written. Several takes are recorded and all of them kept. The words on
+          screen are the agent&apos;s own. The code on a card is checked against{" "}
+          <code className={INLINE_CODE}>git show</code>. A report lists every take, every choice and every check.
+        </p>
+        <p>
+          One <code className={INLINE_CODE}>truetake.yaml</code> drives it: record takes with{" "}
+          <code className={INLINE_CODE}>claude -p</code> in a sandbox, select one with a reason the report quotes,
+          render it to video with a code card and step captions, narrate it locally, assemble the segments onto one
+          continuous audio track.
+        </p>
+        <p>
+          <code className={INLINE_CODE}>truetake check</code> is a privacy gate over everything shown or spoken, with
+          sampled frames, contact sheets, and card-cover and audio checks.
+        </p>
+        <p>
+          The repo carries a worked example: an explainer of a detection-and-tracking paper, module by module, with
+          nothing trained and every substitute named on screen.
+        </p>
+      </>
+    ),
+  },
+  {
+    // From the repo's README on main.
+    slug: "kinda-frame",
+    number: 8,
+    title: "kinda-frame",
+    coords: HCMC,
+    signal: { state: "idle", label: "In use" },
+    summary:
+      "Turns a jailbroken Kindle Paperwhite 4 into a picture frame that is still a reader: a fresh frame on every sleep, rendered by a small server at home.",
+    tags: ["Lua", "KOReader", "FastAPI", "Docker"],
+    legend: [
+      { label: "Kind", value: "E-ink picture frame", symbol: "point" },
+      { label: "Stack", value: "Lua, KOReader plugin · Python, FastAPI, Docker", symbol: "contour" },
+      { label: "Status", value: "In use", symbol: "route" },
+      { label: "Repo", value: <TextLink href={KINDA_FRAME}>tyler-void/kinda-frame</TextLink>, symbol: "block" },
+    ],
+    timecode: "00:01:00:00",
+    body: (
+      <>
+        <p>
+          kinda-frame turns a jailbroken Kindle Paperwhite 4 into a picture frame that is still a reader. Every time
+          it goes to sleep from KOReader, the sleep screen shows a fresh frame rendered by a small server on the home
+          network: generative art, photos, or a daily dashboard.
+        </p>
+        <p>
+          The KOReader plugin shows the last frame immediately when the device goes to sleep. Then it brings Wi-Fi up
+          quietly, downloads a new frame in a child process, checks it, and swaps it into the sleep screen before the
+          Kindle suspends, a window of about 60 seconds. Waking up mid-fetch cancels everything. Wi-Fi is always left
+          as it was found.
+        </p>
+        <p>
+          The server is a FastAPI renderer in Docker. It serves 16-grey PNGs at the exact screen size, in portrait or
+          landscape: four generative-art generators (Chladni figures, flow fields, strange attractors, harmonograph
+          orbits), photos from a folder, fitted and dithered, or a daily board with weather, calendars and the
+          Kindle&apos;s battery, rendered by headless Chromium.
+        </p>
+        <p>51 tests cover the plugin, against a stubbed KOReader. 112 cover the server.</p>
+        <p>
+          It is meant for a home LAN: plain HTTP, no authentication. Not affiliated with Amazon or KOReader.
         </p>
       </>
     ),
