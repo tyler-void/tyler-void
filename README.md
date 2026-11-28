@@ -1,54 +1,45 @@
-<img alt="Tyler. 國泰. Data & full-stack engineer. A cat, a panda and an owl keep the night shift under one top light." src="profile/banner.png" width="100%">
+<img alt="Tyler. 國泰. Built after hours: a cat, a panda and an owl on the night shift under one top light." src="profile/banner.png" width="100%">
 
-**Data & full-stack engineer.** I automate what shouldn't need me: advertising data at FPT
-Software, co-founder of NewlySight. *(code by brain, not by hand)*
+Data and full-stack work by day. This is the night shift: what I build after it, sorted by
+which of the three would have started it.
 
-**[code@tyler-void.dev](mailto:code@tyler-void.dev)** · [LinkedIn ↗](https://www.linkedin.com/in/tyler-void) · [tyler-void.dev ↗](https://tyler-void.dev)
-Open to contracts: fixed scope, up to 8 weeks, part-time, remote from Ho Chi Minh City (UTC+7).
+### <img src="profile/cat.png" height="40" align="center" alt=""> 01 · CAT · CHASES THINGS DOWN
 
-### 01 · THE NIGHT SHIFT
+| | |
+| --- | --- |
+| [**revenant**](https://github.com/tyler-void/revenant) | Reviving a dead, server-locked 2014 Android game: reverse-engineering notes and an in-browser patcher (Rust to WASM). |
+| [**sandevistan**](https://github.com/tyler-void/sandevistan) | Making Cyberpunk 2077 play better on limited hardware: engine-level findings, the fixes that held, and the negative results. |
+| [**TermiGoCraft**](https://github.com/tyler-void/TermiGoCraft) | A Minecraft-style voxel world rendered in the terminal, in Go: a software raycaster painting half-block pixels. |
+| [**keyline**](https://github.com/tyler-void/keyline) | Deterministic design checks and a render loop for AI-generated PowerPoint decks. |
+| [**claude-api-credits-playground**](https://github.com/tyler-void/claude-api-credits-playground) | Plan credit spent on measurable experiments: an LLM chess arena, poker. |
+| [**slsc**](https://github.com/tyler-void/slsc) | Slices: small self-contained art pages on one strip of film. |
 
-| | | |
-| --- | --- | --- |
-| <img src="profile/cat.png" height="72" alt="the cat"> | **CAT** · hunter | Joyful, lazy, lethal on one bug. Sleeps through the noise, then pounces on the failure that matters. Debugging and test suites: a Playwright suite from 21% to 100% pass rate. |
-| <img src="profile/panda.png" height="72" alt="the panda"> | **PANDA** · automator | Lazy on principle: anything done twice becomes a script. Awake before noon, technically. Pipelines and internal tools that run themselves. |
-| <img src="profile/owl.png" height="72" alt="the owl"> | **OWL** · all-nighter | Never sleeps after dark. Keeps the log, timestamps every incident, runs three machines; the server sits behind triple NAT. |
+*(sleeps through the noise, pounces on the one thing that moves)*
 
-They sit above my Claude Code prompt and react to every tool call: [lowlight](https://github.com/tyler-void/lowlight). Draw your own; these three stay mine.
+### <img src="profile/panda.png" height="40" align="center" alt=""> 02 · PANDA · NEVER DOES IT TWICE
 
-### 02 · WHAT I DO
+| | |
+| --- | --- |
+| [**stagedoor**](https://github.com/tyler-void/stagedoor) | The Discord Developer Portal from the terminal, built for agents too: `--json`, `--dry-run`, `describe`. |
+| [**daily-drip**](https://github.com/tyler-void/daily-drip) | Posts the daily Valorant shop after every reset and pings when a wishlisted skin shows up. |
+| [**understudy**](https://github.com/tyler-void/understudy) | A stand-in Discord "Playing …" status, for testing presence-driven bots. |
+| [**tributary**](https://github.com/tyler-void/tributary) | Two Claude skills that roll many Claude.ai Projects up into account-level memory. |
+| [**contribution-graph**](https://github.com/tyler-void/contribution-graph) | One word per year, 1970 to 2025, painted with backdated empty commits. |
 
-```text
-LEGEND                                                 2026-11
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-━━  Pipelines       third-party ad data into Snowflake, close to 3M rows/day
-□   Internal tools  ad-sales avails forecasting, partner APIs
-≈   Testing         a Playwright suite from 21% to 100% pass rate
-■   Zero-to-one     NewlySight, computer-vision PoC
-≈   Terrain         self-hosted homelab, rollback-guarded changes
-■   Retrieval       Vietnamese RAG, measured, not demoed
-```
+*(anything done twice becomes a script, then a nap)*
 
-### 03 · WORK
+### <img src="profile/owl.png" height="40" align="center" alt=""> 03 · OWL · KEEPS THE LOG
 
-| | Project | |
-| --- | --- | --- |
-| `I` | [**lowlight**](https://github.com/tyler-void/lowlight) | A pet above the Claude Code prompt, and the tools to draw your own. |
-| `II` | [**keyline**](https://github.com/tyler-void/keyline) | Deterministic design checks and a render loop for AI-generated PowerPoint decks. |
-| `III` | [**truetake**](https://github.com/tyler-void/truetake) | Real agent takes turned into honest demo videos: every take kept, the agent's words verbatim. |
-| `IV` | [**enouement**](https://github.com/tyler-void/enouement) | Repo-native, PR-reviewed project knowledge for spec-driven, agent-assisted development. |
-| `V` | [**kinda-frame**](https://github.com/tyler-void/kinda-frame) | A jailbroken Kindle turned picture frame that is still a reader. |
+| | |
+| --- | --- |
+| [**lowlight**](https://github.com/tyler-void/lowlight) | These three, above my Claude Code prompt, reacting to every tool call. The engine is open: draw your own. |
+| [**enouement**](https://github.com/tyler-void/enouement) | Project knowledge that lives in the repo, arrives through code review, and is still findable a year later. |
+| [**truetake**](https://github.com/tyler-void/truetake) | Real agent takes turned into honest demo videos: every take kept, code checked against git. Scored by [truetake-score](https://github.com/tyler-void/truetake-score). |
+| [**kinda-frame**](https://github.com/tyler-void/kinda-frame) | A jailbroken Kindle as an e-ink picture frame that is still a reader. |
+| [**btw-arch-dots**](https://github.com/tyler-void/btw-arch-dots) | The Arch and Wayfire desktop, and the homelab it runs, as one repo. Compositor fixes live in a [wayfire](https://github.com/tyler-void/wayfire) fork. |
 
-### 04 · THE RECORD
+*(never sleeps after dark, timestamps everything)*
 
-```text
-■   1st place       FPTU Kattis Coding Contest
-■   2nd place       FPTU Code Arena
-■   3rd place       FPTU AI Hackathon
-■   Certified       GitHub Copilot GH-300 · Microsoft
-■   Completed       FSoft AI Academy AIA-14 · Applied AI & LLM Systems
-■   Course          Claude Code in Action · Anthropic Academy
-```
+---
 
-`0°00′N 0°00′E · 1970-01-01` · the graph goes back further than GitHub does: [contribution-graph](https://github.com/tyler-void/contribution-graph)
-*(GIT_AUTHOR_DATE is a suggestion, not a fact)*
+[tyler-void.dev](https://tyler-void.dev) · [code@tyler-void.dev](mailto:code@tyler-void.dev)
