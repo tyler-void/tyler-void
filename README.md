@@ -1,26 +1,45 @@
-# tyler-void.dev
+<img alt="Tyler. 國泰. Built after hours: a cat, a panda and an owl on the night shift under one top light." src="profile/banner.png" width="100%">
 
-Tyler's portfolio: a home sheet (`/`) and one folio per project (`/work/<slug>`), in the Neo Noir design system. Next.js App Router, TypeScript, Tailwind v4. Every route is prerendered static HTML.
+Data and full-stack work by day. This is the night shift: what I build after it, sorted by
+which of the three would have started it.
 
-## Run it
+### <img src="profile/cat.png" height="40" align="center" alt=""> 01 · CAT · CHASES THINGS DOWN
 
-```sh
-bun install
-bun run dev     # http://localhost:3000
-bun run lint
-bun run build
-bun run start   # serves the production build
-```
+| | |
+| --- | --- |
+| [**revenant**](https://github.com/tyler-void/revenant) | Reviving a dead, server-locked 2014 Android game: reverse-engineering notes and an in-browser patcher (Rust to WASM). |
+| [**sandevistan**](https://github.com/tyler-void/sandevistan) | Making Cyberpunk 2077 play better on limited hardware: engine-level findings, the fixes that held, and the negative results. |
+| [**TermiGoCraft**](https://github.com/tyler-void/TermiGoCraft) | A Minecraft-style voxel world rendered in the terminal, in Go: a software raycaster painting half-block pixels. |
+| [**keyline**](https://github.com/tyler-void/keyline) | Deterministic design checks and a render loop for AI-generated PowerPoint decks. |
+| [**claude-api-credits-playground**](https://github.com/tyler-void/claude-api-credits-playground) | Plan credit spent on measurable experiments: an LLM chess arena, poker. |
+| [**slsc**](https://github.com/tyler-void/slsc) | Slices: small self-contained art pages on one strip of film. |
 
-The scripts run Next on the Bun runtime (`bun --bun`).
+*(sleeps through the noise, pounces on the one thing that moves)*
 
-## Where things live
+### <img src="profile/panda.png" height="40" align="center" alt=""> 02 · PANDA · NEVER DOES IT TWICE
 
-- `app/page.tsx`: the home sheet. `app/work/[slug]/page.tsx`: the project folios. `app/not-found.tsx`: the 404.
-- `lib/projects.tsx`: folio data and copy. `lib/site.ts`: contact links, the lead, shared classes.
-- `components/neo-noir.jsx`, `app/neo-noir/`: the Neo Noir kit, vendored. One local patch: `Masthead` renders `children`, which holds the NIGHT / PAPER theme cell (search for "tyler-void patch").
-- `docs/neo-noir/`: the design system. Read `README.md` and `nextjs.md` there before changing any UI.
+| | |
+| --- | --- |
+| [**stagedoor**](https://github.com/tyler-void/stagedoor) | The Discord Developer Portal from the terminal, built for agents too: `--json`, `--dry-run`, `describe`. |
+| [**daily-drip**](https://github.com/tyler-void/daily-drip) | Posts the daily Valorant shop after every reset and pings when a wishlisted skin shows up. |
+| [**understudy**](https://github.com/tyler-void/understudy) | A stand-in Discord "Playing …" status, for testing presence-driven bots. |
+| [**tributary**](https://github.com/tyler-void/tributary) | Two Claude skills that roll many Claude.ai Projects up into account-level memory. |
+| [**contribution-graph**](https://github.com/tyler-void/contribution-graph) | One word per year, 1970 to 2025, painted with backdated empty commits. |
 
-## Deploy
+*(anything done twice becomes a script, then a nap)*
 
-Vercel, through its GitHub integration. It detects `bun.lock` and installs and builds with Bun.
+### <img src="profile/owl.png" height="40" align="center" alt=""> 03 · OWL · KEEPS THE LOG
+
+| | |
+| --- | --- |
+| [**lowlight**](https://github.com/tyler-void/lowlight) | These three, above my Claude Code prompt, reacting to every tool call. The engine is open: draw your own. |
+| [**enouement**](https://github.com/tyler-void/enouement) | Project knowledge that lives in the repo, arrives through code review, and is still findable a year later. |
+| [**truetake**](https://github.com/tyler-void/truetake) | Real agent takes turned into honest demo videos: every take kept, code checked against git. Scored by [truetake-score](https://github.com/tyler-void/truetake-score). |
+| [**kinda-frame**](https://github.com/tyler-void/kinda-frame) | A jailbroken Kindle as an e-ink picture frame that is still a reader. |
+| [**btw-arch-dots**](https://github.com/tyler-void/btw-arch-dots) | The Arch and Wayfire desktop, and the homelab it runs, as one repo. Compositor fixes live in a [wayfire](https://github.com/tyler-void/wayfire) fork. |
+
+*(never sleeps after dark, timestamps everything)*
+
+---
+
+[tyler-void.dev](https://tyler-void.dev) · [code@tyler-void.dev](mailto:code@tyler-void.dev)
