@@ -48,3 +48,6 @@ neo-noir-web-kit.zip
 
 # local browser QA output
 /.playwright-mcp/
+
+# local only: a separate private repo checked out inside this folder
+/resume/
