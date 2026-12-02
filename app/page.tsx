@@ -157,7 +157,6 @@ export default function Home() {
                 { hash: "e9ea67f", date: "2026-01", message: "Joined FPT Software: advertising data platform for a US client." },
                 { hash: "0d8e4b7", date: "2025-08", message: "Built OldVibes, a real-time secondhand marketplace." },
                 { hash: "3c1d0a2", date: "2023-12", message: "Co-founded NewlySight. Technical lead." },
-                { hash: "9f10e3a", date: "2021-09", message: "Started Software Engineering at FPT University." },
               ]}
             />
           </section>
