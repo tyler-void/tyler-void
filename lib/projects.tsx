@@ -1,4 +1,4 @@
-import { Uncharted, type LegendRow } from "@/components/neo-noir";
+import { type LegendRow } from "@/components/neo-noir";
 import { TextLink } from "@/components/text-link";
 import { HCMC, INLINE_CODE } from "@/lib/site";
 
@@ -21,6 +21,7 @@ export type Project = {
 
 const CONTRIBUTION_GRAPH = "https://github.com/tyler-void/contribution-graph";
 const ENOUEMENT = "https://github.com/tyler-void/enouement";
+const ENOUEMENT_BRANCH = `${ENOUEMENT}/tree/001-continuous-project-knowledge`;
 const KEYLINE = "https://github.com/tyler-void/keyline";
 const TRUETAKE = "https://github.com/tyler-void/truetake";
 const KINDA_FRAME = "https://github.com/tyler-void/kinda-frame";
@@ -32,19 +33,54 @@ export const PROJECTS: Project[] = [
     title: "enouement",
     coords: HCMC,
     signal: { state: "idle", label: "Pre-alpha" },
-    summary: "Repo-native, PR-reviewed project knowledge for spec-driven, agent-assisted development.",
-    tags: [],
+    summary: "Repo-native, reviewed project knowledge for agent-assisted development: the decisions, rules and gotchas behind the code, kept next to it.",
+    tags: ["TypeScript", "Bun", "MCP", "Claude Code"],
     legend: [
       { label: "Kind", value: "Project knowledge", symbol: "point" },
-      { label: "Stack", value: <Uncharted reveal="never" length={12} />, symbol: "hatch" },
+      { label: "Stack", value: "TypeScript, Bun · MCP · git hooks", symbol: "contour" },
       { label: "Status", value: "Pre-alpha", symbol: "route" },
-      { label: "Repo", value: <TextLink href={ENOUEMENT}>tyler-void/enouement</TextLink>, symbol: "block" },
+      { label: "Repo", value: <TextLink href={ENOUEMENT_BRANCH}>tyler-void/enouement</TextLink>, symbol: "block" },
     ],
     timecode: "--:--:--:--",
     body: (
       <>
-        <p>enouement is repo-native, PR-reviewed project knowledge for spec-driven, agent-assisted development.</p>
-        <p>It is pre-alpha: nothing installable yet.</p>
+        <p>
+          enouement keeps the reasoning behind a change in the repository, next to the code it explains, so it is
+          still there and still findable a year later (usually by the person who wrote it). No server, no network,
+          no API key: Markdown files in the repo and a command-line tool, <code className={INLINE_CODE}>enou</code>.
+        </p>
+        <p>
+          Agents write drafts; people accept them. When an agent finishes work it captures what it learned with{" "}
+          <code className={INLINE_CODE}>enou record</code>: a decision, an invariant, a gotcha or a convention, the
+          paths it concerns, and why. A draft is never served as knowledge until a person runs{" "}
+          <code className={INLINE_CODE}>enou accept</code>, which agents have no tool for and the Claude Code setup
+          denies. Accepted records never change; a wrong one is superseded by a newer one, so the history of why
+          things changed survives.
+        </p>
+        <p>
+          Reading is deterministic. <code className={INLINE_CODE}>enou why</code> returns the records that shaped a
+          file or symbol, oldest first; <code className={INLINE_CODE}>enou brief</code> says what to know before
+          touching some paths and what is missing. Claude Code hooks put a module&apos;s current view in front of
+          the agent when it reads a file there, and ask once at the end of a session that changed code to capture
+          what was learned. The same command definitions generate the MCP server, so both give the same bytes.
+        </p>
+        <p>
+          <code className={INLINE_CODE}>enou lint</code> runs in a pre-commit and pre-push hook and in CI: it
+          catches edits to accepted records and flags modules that changed with no knowledge recorded. A commit
+          that taught nothing says so with a <code className={INLINE_CODE}>Knowledge-None</code> trailer.
+        </p>
+        <p>
+          Measurement comes before claims. Free-text search, <code className={INLINE_CODE}>enou recall</code>,
+          refuses to answer until a ranker clears a bar registered before the ranker was built. An earlier version
+          lost tools that returned confidently wrong output, and its benchmark figures were set aside as unreliable when the two
+          baselines turned out to answer different questions.
+        </p>
+        <p>
+          Pre-alpha: usable from a clone of the{" "}
+          <TextLink href={ENOUEMENT_BRANCH}>001-continuous-project-knowledge</TextLink> branch, not on npm yet. The
+          blind evaluation of the spec&apos;s success criteria is still ahead, so no measured results are claimed
+          here.
+        </p>
       </>
     ),
   },
