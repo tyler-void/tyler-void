@@ -150,9 +150,14 @@ export default function Home() {
             <Log
               className="mt-12"
               entries={[
-                { hash: "c4e21b9", date: "2026-11", message: "Owned a research spike for a Google Ad Manager forecast API integration.", ref: "HEAD -> main", head: true },
+                { hash: "54b1038", date: "2026-12", message: "Released kinda-mid 0.1.0: audio meters for Linux and Windows that move with the music.", ref: "HEAD -> main", head: true },
+                { hash: "6d8de61", date: "2026-12", message: "Received a second FPT Software commendation for productivity and business results." },
+                { hash: "30d8c08", date: "2026-12", message: "Published kinda-smart: a 35B model on a 6 GB laptop GPU, measured." },
+                { hash: "78ad52a", date: "2026-12", message: "Took an inventory-forecast pipeline from a data owner's proof of concept to production." },
+                { hash: "c4e21b9", date: "2026-11", message: "Owned a research spike for a Google Ad Manager forecast API integration." },
                 { hash: "5a7d3f0", date: "2026-11", message: "Built a digital worker for FPT Master the Machine 2026." },
                 { hash: "7b41c0e", date: "2026-09", message: "Completed FSoft AI Academy AIA-14. Applied AI & LLM Systems." },
+                { hash: "9eb989e", date: "2026-08", message: "Received an FPT Software commendation for productivity and business results." },
                 { hash: "a53f9d2", date: "2026-04", message: "Delivered a Vibe Coding workshop on spec-driven development at FPT University." },
                 { hash: "e9ea67f", date: "2026-01", message: "Joined FPT Software: advertising data platform for a US client." },
                 { hash: "0d8e4b7", date: "2025-08", message: "Built OldVibes, a real-time secondhand marketplace." },
