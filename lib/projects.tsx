@@ -17,6 +17,8 @@ export type Project = {
   legend: LegendRow[];
   timecode: string;
   body: React.ReactNode;
+  /* A live build to play on the project's sheet, in an iframe. */
+  embed?: { src: string; title: string; caption: React.ReactNode };
 };
 
 const CONTRIBUTION_GRAPH = "https://github.com/tyler-void/contribution-graph";
@@ -24,6 +26,7 @@ const ENOUEMENT = "https://github.com/tyler-void/enouement";
 const KEYLINE = "https://github.com/tyler-void/keyline";
 const TRUETAKE = "https://github.com/tyler-void/truetake";
 const KINDA_FRAME = "https://github.com/tyler-void/kinda-frame";
+const CELLAR = "https://github.com/tyler-void/cellar";
 
 export const PROJECTS: Project[] = [
   {
@@ -395,6 +398,65 @@ export const PROJECTS: Project[] = [
         <p>51 tests cover the plugin, against a stubbed KOReader. 112 cover the server.</p>
         <p>
           It is meant for a home LAN: plain HTTP, no authentication. Not affiliated with Amazon or KOReader.
+        </p>
+      </>
+    ),
+  },
+  {
+    // From the repo's README on main; the browser build is published from the repo to GitHub Pages.
+    slug: "cellar",
+    number: 9,
+    title: "cellar",
+    coords: HCMC,
+    signal: { state: "live", label: "Playable" },
+    summary:
+      "A first-person block world drawn as text in the terminal, written in Go: a per-pixel raycaster with sun shadows and ambient occlusion. It also plays in the browser.",
+    tags: ["Go", "tcell", "WebAssembly", "Raycasting"],
+    legend: [
+      { label: "Kind", value: "Terminal game, browser build", symbol: "point" },
+      { label: "Stack", value: "Go, tcell · WebAssembly", symbol: "contour" },
+      { label: "Status", value: "Playable", symbol: "route" },
+      { label: "Repo", value: <TextLink href={CELLAR}>tyler-void/cellar</TextLink>, symbol: "block" },
+    ],
+    timecode: "00:00:01:00",
+    embed: {
+      src: "https://tyler-void.github.io/cellar/",
+      title: "cellar, playable in the browser",
+      caption: (
+        <>
+          Click to load (about 1 MB). Arrows look, WASD move, Space jumps, F breaks, R places, Esc gives the
+          keyboard back. On a phone, a recording plays instead.
+        </>
+      ),
+    },
+    body: (
+      <>
+        <p>
+          cellar is a first-person block world drawn in the terminal: no engine, no graphics library, one
+          dependency (tcell) for terminal input and output. You walk, dig, build and fly.
+        </p>
+        <p>
+          Every pixel casts one ray through the voxel grid, an Amanatides &amp; Woo DDA. Each hit gets one hard
+          shadow ray toward the sun and voxel ambient occlusion in the corners. Nothing is sampled at random, so the
+          picture never flickers.
+        </p>
+        <p>
+          It draws in text. A half-block cell holds two pixels; in kitty 0.40.0 or newer it switches to Unicode 16
+          octants, 2×4 pixels per cell in two colours: four times the pixels, still text. A full-screen kitty on a
+          3440×1440 display is 430×90 cells, 860×360 pixels, and a turning frame takes 12.3 ms on an i7-11800H.
+        </p>
+        <p>
+          It writes its own terminal output: one buffer and one write per frame, only the cells that changed. One
+          test fails if a frame allocates any heap memory; another replays the bytes through a strict decoder and
+          checks the picture.
+        </p>
+        <p>
+          The game here is the same Go program compiled to WebAssembly, drawn on a canvas at 120×40 cells. It takes
+          the keyboard only while it has focus, and pauses when it loses it or scrolls out of view.
+        </p>
+        <p>
+          Built spec-first with Claude Code: I set the design and approve each phase, and every number in the
+          README comes from a benchmark in the repo.
         </p>
       </>
     ),
