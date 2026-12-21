@@ -60,14 +60,14 @@ export default function Home() {
         <div className={`${WRAP} pt-24 max-[719px]:pt-16`}>
           {/* 01 · What I do */}
           <section>
-            <Sheet number={1} title="What I do" refs={["Sheet 01", HCMC, "Revised 2026-11"]} draw />
+            <Sheet number={1} title="What I do" refs={["Sheet 01", HCMC, "Revised 2026-12"]} draw />
             <Legend
               className="mt-12 max-w-212"
               scale="1:25 000"
               rows={[
                 { label: "Pipelines", value: "third-party ad data into Snowflake, close to 3M rows/day", symbol: "route" },
                 { label: "Internal tools", value: "an ad-sales avails-forecasting tool, partner APIs on Swagger", symbol: "block" },
-                { label: "Testing", value: "a Playwright suite from 21% to 100%, Claude-driven test generation", symbol: "boundary" },
+                { label: "Testing", value: "a Playwright suite from 10 of 48 to 52 of 52 passing, Claude-driven test generation", symbol: "boundary" },
                 { label: "Zero-to-one", value: "NewlySight, computer-vision PoC", symbol: "point" },
                 { label: "Terrain", value: "self-hosted homelab behind triple NAT, rollback-guarded changes", symbol: "contour" },
                 { label: "Retrieval", value: "Vietnamese RAG, measured, not demoed", symbol: "point" },
@@ -79,7 +79,7 @@ export default function Home() {
 
           {/* 02 · Work */}
           <section id="work">
-            <Sheet number={2} title="Work" refs={["Sheet 02", HCMC, "Revised 2026-11"]} />
+            <Sheet number={2} title="Work" refs={["Sheet 02", HCMC, "Revised 2026-12"]} />
             <div className="mt-12 flex max-w-212 flex-col gap-6">
               {PROJECTS.map((p) => (
                 <Folio
@@ -150,9 +150,14 @@ export default function Home() {
             <Log
               className="mt-12"
               entries={[
-                { hash: "c4e21b9", date: "2026-11", message: "Owned a research spike for a Google Ad Manager forecast API integration.", ref: "HEAD -> main", head: true },
+                { hash: "54b1038", date: "2026-12", message: "Released kinda-mid 0.1.0: audio meters for Linux and Windows that move with the music.", ref: "HEAD -> main", head: true },
+                { hash: "6d8de61", date: "2026-12", message: "Received a second FPT Software commendation for productivity and business results." },
+                { hash: "30d8c08", date: "2026-12", message: "Published kinda-smart: a 35B model on a 6 GB laptop GPU, measured." },
+                { hash: "78ad52a", date: "2026-12", message: "Took an inventory-forecast pipeline from a data owner's proof of concept to production." },
+                { hash: "c4e21b9", date: "2026-11", message: "Owned a research spike for a Google Ad Manager forecast API integration." },
                 { hash: "5a7d3f0", date: "2026-11", message: "Built a digital worker for FPT Master the Machine 2026." },
                 { hash: "7b41c0e", date: "2026-09", message: "Completed FSoft AI Academy AIA-14. Applied AI & LLM Systems." },
+                { hash: "9eb989e", date: "2026-08", message: "Received an FPT Software commendation for productivity and business results." },
                 { hash: "a53f9d2", date: "2026-04", message: "Delivered a Vibe Coding workshop on spec-driven development at FPT University." },
                 { hash: "e9ea67f", date: "2026-01", message: "Joined FPT Software: advertising data platform for a US client." },
                 { hash: "0d8e4b7", date: "2025-08", message: "Built OldVibes, a real-time secondhand marketplace." },
@@ -174,6 +179,7 @@ export default function Home() {
                   { label: "2nd place", value: "FPTU Code Arena", symbol: "point" },
                   { label: "3rd place", value: "FPTU AI Hackathon", symbol: "point" },
                   { label: "Outstanding", value: "Student, ×2", symbol: "point" },
+                  { label: "Commendation", value: "FPT Software, ×2 (2026)", symbol: "point" },
                 ]}
               />
               <Legend

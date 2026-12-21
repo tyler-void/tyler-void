@@ -21,7 +21,6 @@ export type Project = {
 
 const CONTRIBUTION_GRAPH = "https://github.com/tyler-void/contribution-graph";
 const ENOUEMENT = "https://github.com/tyler-void/enouement";
-const ENOUEMENT_BRANCH = `${ENOUEMENT}/tree/001-continuous-project-knowledge`;
 const KEYLINE = "https://github.com/tyler-void/keyline";
 const TRUETAKE = "https://github.com/tyler-void/truetake";
 const KINDA_FRAME = "https://github.com/tyler-void/kinda-frame";
@@ -39,7 +38,7 @@ export const PROJECTS: Project[] = [
       { label: "Kind", value: "Project knowledge", symbol: "point" },
       { label: "Stack", value: "TypeScript, Bun · MCP · git hooks", symbol: "contour" },
       { label: "Status", value: "Pre-alpha", symbol: "route" },
-      { label: "Repo", value: <TextLink href={ENOUEMENT_BRANCH}>tyler-void/enouement</TextLink>, symbol: "block" },
+      { label: "Repo", value: <TextLink href={ENOUEMENT}>tyler-void/enouement</TextLink>, symbol: "block" },
     ],
     timecode: "--:--:--:--",
     body: (
@@ -76,10 +75,9 @@ export const PROJECTS: Project[] = [
           baselines turned out to answer different questions.
         </p>
         <p>
-          Pre-alpha: usable from a clone of the{" "}
-          <TextLink href={ENOUEMENT_BRANCH}>001-continuous-project-knowledge</TextLink> branch, not on npm yet. The
-          blind evaluation of the spec&apos;s success criteria is still ahead, so no measured results are claimed
-          here.
+          Pre-alpha: spec 001 is implemented and on <TextLink href={ENOUEMENT}>main</TextLink>, usable from a
+          clone, not on npm yet. The blind evaluation of the spec&apos;s success criteria is not being run; I evaluate
+          it by daily use, so no measured results are claimed here.
         </p>
       </>
     ),
@@ -390,8 +388,8 @@ export const PROJECTS: Project[] = [
         </p>
         <p>
           The server is a FastAPI renderer in Docker. It serves 16-grey PNGs at the exact screen size, in portrait or
-          landscape: four generative-art generators (Chladni figures, flow fields, strange attractors, harmonograph
-          orbits), photos from a folder, fitted and dithered, or a daily board with weather, calendars and the
+          landscape: four generative-art generators (topographic contours, flow fields, strange attractors,
+          ridgelines), photos from a folder, fitted and dithered, or a daily board with weather, calendars and the
           Kindle&apos;s battery, rendered by headless Chromium.
         </p>
         <p>51 tests cover the plugin, against a stubbed KOReader. 112 cover the server.</p>
