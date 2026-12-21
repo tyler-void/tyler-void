@@ -9,6 +9,7 @@ which of the three would have started it.
 | --- | --- |
 | [**revenant**](https://github.com/tyler-void/revenant) | Reviving a dead, server-locked 2014 Android game: reverse-engineering notes and an in-browser patcher (Rust to WASM). |
 | [**sandevistan**](https://github.com/tyler-void/sandevistan) | Making Cyberpunk 2077 play better on limited hardware: engine-level findings, the fixes that held, and the negative results. |
+| [**kinda-smart**](https://github.com/tyler-void/kinda-smart) | A 35B mixture-of-experts model on a 6 GB laptop GPU, measured: about 46–47 tokens/s, every gain tested in alternating order. |
 | [**cellar**](https://github.com/tyler-void/cellar) | A Minecraft-style voxel world rendered in the terminal, in Go: a software raycaster painting half-block pixels. |
 | [**keyline**](https://github.com/tyler-void/keyline) | Deterministic design checks and a render loop for AI-generated PowerPoint decks. |
 | [**claude-api-credits-playground**](https://github.com/tyler-void/claude-api-credits-playground) | Plan credit spent on measurable experiments: an LLM chess arena, poker. |
@@ -20,7 +21,7 @@ which of the three would have started it.
 
 | | |
 | --- | --- |
-| [**stagedoor**](https://github.com/tyler-void/stagedoor) | The Discord Developer Portal from the terminal, built for agents too: `--json`, `--dry-run`, `describe`. |
+| [**stagedoor**](https://github.com/tyler-void/stagedoor) | Run a Discord server and its bot from the terminal, for people and agents: `--dry-run` on every change, backups to undo, and mini-monster, the bot that stays online. |
 | [**daily-drip**](https://github.com/tyler-void/daily-drip) | Posts the daily Valorant shop after every reset and pings when a wishlisted skin shows up. |
 | [**understudy**](https://github.com/tyler-void/understudy) | A stand-in Discord "Playing …" status, for testing presence-driven bots. |
 | [**tributary**](https://github.com/tyler-void/tributary) | Two Claude skills that roll many Claude.ai Projects up into account-level memory. |
@@ -36,6 +37,7 @@ which of the three would have started it.
 | [**enouement**](https://github.com/tyler-void/enouement) | Project knowledge that lives in the repo, arrives through code review, and is still findable a year later. |
 | [**truetake**](https://github.com/tyler-void/truetake) | Real agent takes turned into honest demo videos: every take kept, code checked against git. Scored by [truetake-score](https://github.com/tyler-void/truetake-score). |
 | [**kinda-frame**](https://github.com/tyler-void/kinda-frame) | A jailbroken Kindle as an e-ink picture frame that is still a reader. |
+| [**kinda-mid**](https://github.com/tyler-void/kinda-mid) | Audio meters for Linux and Windows that move with the music: an Easy Effects-style spectrum over lava-lamp wax that swells on every bass hit. Began as an OpenMeters fork. |
 | [**btw-arch-dots**](https://github.com/tyler-void/btw-arch-dots) | The Arch and Wayfire desktop, and the homelab it runs, as one repo. Compositor fixes live in a [wayfire](https://github.com/tyler-void/wayfire) fork. |
 
 *(never sleeps after dark, timestamps everything)*
