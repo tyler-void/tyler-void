@@ -9,7 +9,7 @@ which of the three would have started it.
 | --- | --- |
 | [**revenant**](https://github.com/tyler-void/revenant) | Reviving a dead, server-locked 2014 Android game: reverse-engineering notes and an in-browser patcher (Rust to WASM). |
 | [**sandevistan**](https://github.com/tyler-void/sandevistan) | Making Cyberpunk 2077 play better on limited hardware: engine-level findings, the fixes that held, and the negative results. |
-| [**TermiGoCraft**](https://github.com/tyler-void/TermiGoCraft) | A Minecraft-style voxel world rendered in the terminal, in Go: a software raycaster painting half-block pixels. |
+| [**cellar**](https://github.com/tyler-void/cellar) | A Minecraft-style voxel world rendered in the terminal, in Go: a software raycaster painting half-block pixels. |
 | [**keyline**](https://github.com/tyler-void/keyline) | Deterministic design checks and a render loop for AI-generated PowerPoint decks. |
 | [**claude-api-credits-playground**](https://github.com/tyler-void/claude-api-credits-playground) | Plan credit spent on measurable experiments: an LLM chess arena, poker. |
 | [**slsc**](https://github.com/tyler-void/slsc) | Slices: small self-contained art pages on one strip of film. |
